@@ -1,0 +1,6 @@
+# Rule 2: no secrets in the repo
+.env
+.env.*
+*.key
+*.pem
+secrets/
