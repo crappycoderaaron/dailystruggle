@@ -33,10 +33,12 @@ Name dated files `YYYY-MM-DD.md`. Put new things in the folder above that fits; 
 - Keep each workflow as a skill folder in `.claude/skills/`. Scripts do the file handling, counting and formatting; the model does the judging and drafting.
 - Anything from outside the repo comes through an MCP server, so any engine can use it.
 - Commit what you write with a short message, such as `day: 2026-10-09`. Never push, rewrite history or delete files unless I ask.
+- An unattended run (a routine or timer) gets this repo only, no connectors, and pushes to its own branch, never to `master`.
 
 ### 2. No secrets in the repo
 
 - Never write API keys, tokens, passwords, recovery codes or session cookies into any file here, including notes, CSVs and `.mcp.json`.
+- No ID numbers or bank details either. `personal/budget.csv` holds amounts and categories, not account numbers.
 - Configs reference secrets by environment variable name only. Secrets stay in the shell environment or a password manager.
 - `accounts/inventory.csv` lists services, which address, the verdict and the date. Never credentials.
 - If you find a secret in a file or a diff, stop and tell me before committing.
