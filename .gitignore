@@ -4,3 +4,7 @@
 *.key
 *.pem
 secrets/
+
+# Obsidian window layout
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
