@@ -1,0 +1,36 @@
+Yes, you can SSH into your Fedora Linux PC remotely to continue your work. To enable this, you must ensure the OpenSSH server is installed, the sshd service is enabled and running, and the firewall allows SSH traffic.
+1. Install and Enable SSH Server
+
+Open a terminal on your Fedora PC and run the following commands to install the server and enable it to start automatically on boot:
+
+sudo dnf install -y openssh-server
+sudo systemctl enable --now sshd.service
+ 
+
+2. Configure the Firewall
+
+Fedora uses firewalld by default. You need to allow SSH connections through the firewall:
+
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --reload
+ 
+
+3. Remote Access Considerations
+
+Since you are away from your local network, you will need to connect to your PC’s public IP address. This requires configuring port forwarding on your home router to direct incoming SSH traffic (port 22) to your Fedora PC’s local IP address. Additionally, ensure your ISP does not block port 22 or use Carrier-Grade NAT, which may prevent direct external access.
+4. Security Recommendations
+
+    Use SSH Keys: Disable password authentication and use SSH key pairs for secure access. You can enforce this by creating a file /etc/ssh/sshd_config.d/02-key-auth.conf with:
+
+    PubkeyAuthentication yes
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+     
+
+    SELinux: If you encounter permission issues, ensure SELinux contexts are correct by running sudo restorecon -Rv /home/yourusername/.ssh.
+
+    Firewall Zone: Ensure your network interface is assigned to a zone that permits SSH (e.g., public or FedoraWorkstation). 
+
+Once configured, you can SSH into your PC from any other device using:
+
+ssh yourusername@your-public-ip-address
