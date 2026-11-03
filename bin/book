@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Read the Interview Prep Book (jobs/interview-prep/) for the book skill.
+
+Usage: python3 bin/book <command> [argument]
+
+  find <query>   list notes that match the query, best first
+  show <note>    print a note's full text
+  links <note>   print the notes a note links to, as paths
+  qa <note>      print a note's interview questions with their answers
+  check          report unresolved wikilinks and duplicate note names in the repo
+
+<note> is a note title, an alias, or a path. Reads only; never writes.
+Python 3 standard library only.
+"""
+import re
+import signal
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VAULT = ROOT / "jobs" / "interview-prep"
+FIND_LIMIT = 15
+
+WIKILINK = re.compile(r"\[\[([^\]]+)\]\]")
+FENCE = re.compile(r"^\s*(```|~~~)")
+HEADING = re.compile(r"^(#{1,2})\s+(.*\S)\s*$")
+QUESTION = re.compile(r"^>\s*\[!question\][+-]?\s*(.*)$")
+
+
+def rel(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def split_list(raw):
+    raw = raw.strip()
+    if raw.startswith("[") and raw.endswith("]"):
+        raw = raw[1:-1]
+    return [p.strip().strip("'\"") for p in raw.split(",") if p.strip()]
+
+
+class Note:
+    def __init__(self, path):
+        self.path = path
+        self.name = path.stem
+        self.text = path.read_text(encoding="utf-8")
+        self.meta = {}
+        self.body = self.text
+        lines = self.text.split("\n")
+        if lines and lines[0].strip() == "---":
+            for i in range(1, len(lines)):
+                if lines[i].strip() == "---":
+                    for line in lines[1:i]:
+                        key, sep, value = line.partition(":")
+                        if sep:
+                            self.meta[key.strip()] = value.strip()
+                    self.body = "\n".join(lines[i + 1:])
+                    break
+        self.title = self.meta.get("title", "").strip("'\"") or self.name
+        self.aliases = split_list(self.meta.get("aliases", ""))
+        self.tags = split_list(self.meta.get("tags", ""))
+
+    def prose_lines(self):
+        """Body lines outside code fences, as (line, in_fence) pairs."""
+        in_fence = False
+        for line in self.body.split("\n"):
+            if FENCE.match(line):
+                in_fence = not in_fence
+                yield line, True
+            else:
+                yield line, in_fence
+
+    def headings(self):
+        return [m.group(2) for line, fenced in self.prose_lines()
+                if not fenced and (m := HEADING.match(line))]
+
+    def links(self):
+        """Link targets (name only) in order of first appearance."""
+        seen, out = [], []
+        for line, fenced in self.prose_lines():
+            if fenced:
+                continue
+            for m in WIKILINK.finditer(line):
+                target = re.split(r"\\?\|", m.group(1))[0]
+                target = target.split("#")[0].strip()
+                if target and target.lower() not in seen:
+                    seen.append(target.lower())
+                    out.append(target)
+        return out
+
+
+def md_files(base):
+    """Markdown files under base, skipping dot-folders (Obsidian ignores them too)."""
+    return sorted(p for p in base.rglob("*.md")
+                  if not any(part.startswith(".") for part in p.relative_to(base).parts))
+
+
+def load(base):
+    return [Note(p) for p in md_files(base)]
+
+
+def words_in(query, field):
+    """The whole query is in the field, or every word of it is."""
+    field = field.lower()
+    if query in field:
+        return True
+    parts = query.split()
+    return len(parts) > 1 and all(w in field for w in parts)
+
+
+def classify(note, query):
+    """Return (tier, reason) for the best way the note matches, or None."""
+    q = query.lower().strip()
+    if q == note.title.lower() or q == note.name.lower():
+        return 1, "exact title"
+    for a in note.aliases:
+        if q == a.lower():
+            return 1, f"exact alias '{a}'"
+    if words_in(q, note.title) or words_in(q, note.name):
+        return 2, "title contains it"
+    for a in note.aliases:
+        if words_in(q, a):
+            return 2, f"alias '{a}'"
+    for t in note.tags:
+        if words_in(q, t):
+            return 2, f"tag '{t}'"
+    for h in note.headings():
+        if words_in(q, h):
+            return 3, f"heading '{h}'"
+    for line, fenced in note.prose_lines():
+        if words_in(q, line):
+            return 4, "body: " + line.strip()[:90]
+    return None
+
+
+def mention_weight(note, query):
+    q = query.lower().strip()
+    text = note.body.lower()
+    return text.count(q) if q in text else 0
+
+
+def resolve(arg, notes):
+    """Find one note from a path, title, alias or a unique partial title."""
+    for base in (Path.cwd(), ROOT, VAULT):
+        for candidate in (base / arg, base / (arg + ".md")):
+            if candidate.is_file():
+                for n in notes:
+                    if n.path.resolve() == candidate.resolve():
+                        return n
+    q = arg.lower().strip()
+    exact = [n for n in notes if q in (n.title.lower(), n.name.lower())]
+    if not exact:
+        exact = [n for n in notes if q in (a.lower() for a in n.aliases)]
+    if len(exact) == 1:
+        return exact[0]
+    if len(exact) > 1:
+        fail(f"'{arg}' matches several notes:", [rel(n.path) for n in exact])
+    partial = [n for n in notes if q in n.title.lower()]
+    if len(partial) == 1:
+        return partial[0]
+    if partial:
+        fail(f"'{arg}' matches several notes, name one:", [rel(n.path) for n in partial])
+    fail(f"No note found for '{arg}'. Try: python3 bin/book find \"{arg}\"")
+
+
+def fail(message, lines=()):
+    print(message, file=sys.stderr)
+    for line in lines:
+        print("  " + line, file=sys.stderr)
+    sys.exit(1)
+
+
+def cmd_find(args):
+    if not args:
+        fail("Usage: python3 bin/book find <query>")
+    query = " ".join(args)
+    hits = []
+    for note in load(VAULT):
+        result = classify(note, query)
+        if result:
+            hits.append((result[0], -mention_weight(note, query), rel(note.path), note, result[1]))
+    if not hits:
+        print(f"No note in the book matches '{query}'.")
+        return
+    hits.sort(key=lambda h: h[:3])
+    for _, _, path, note, reason in hits[:FIND_LIMIT]:
+        print(f"{path}\n    {note.title}: {reason}")
+    if len(hits) > FIND_LIMIT:
+        print(f"(more notes match; narrow the query to see them)")
+
+
+def cmd_show(args):
+    if not args:
+        fail("Usage: python3 bin/book show <note>")
+    note = resolve(" ".join(args), load(VAULT))
+    print(f"# {rel(note.path)}\n")
+    sys.stdout.write(note.text)
+    if not note.text.endswith("\n"):
+        print()
+
+
+def cmd_links(args):
+    if not args:
+        fail("Usage: python3 bin/book links <note>")
+    notes = load(VAULT)
+    note = resolve(" ".join(args), notes)
+    index = name_index(notes)
+    for target in note.links():
+        found = index.get(target.lower())
+        print(rel(found[0].path) if found else f"UNRESOLVED: [[{target}]]")
+
+
+def cmd_qa(args):
+    if not args:
+        fail("Usage: python3 bin/book qa <note>")
+    note = resolve(" ".join(args), load(VAULT))
+    lines = note.body.split("\n")
+    pairs, i, fenced = [], 0, False
+    while i < len(lines):
+        if FENCE.match(lines[i]):
+            fenced = not fenced
+        m = None if fenced else QUESTION.match(lines[i])
+        if m:
+            answer, i = [], i + 1
+            while i < len(lines) and lines[i].startswith(">"):
+                answer.append(re.sub(r"^>\s?", "", lines[i]))
+                i += 1
+            pairs.append((m.group(1).strip(), "\n".join(answer).strip()))
+        else:
+            i += 1
+    if not pairs:
+        print(f"{rel(note.path)} has no question and answer blocks.")
+        return
+    print(f"# {rel(note.path)}\n")
+    for q, a in pairs:
+        print(f"Q: {q}\nA: {a}\n")
+
+
+def name_index(notes):
+    index = {}
+    for n in notes:
+        index.setdefault(n.name.lower(), []).append(n)
+    return index
+
+
+def cmd_check(args):
+    notes = load(ROOT)
+    index = name_index(notes)
+    problems = []
+    for name, group in sorted(index.items()):
+        if len(group) > 1:
+            problems.append(f"Duplicate note name '{name}': " + ", ".join(rel(n.path) for n in group))
+    for n in notes:
+        for target in n.links():
+            if target.lower() not in index:
+                problems.append(f"Unresolved link [[{target}]] in {rel(n.path)}")
+    if problems:
+        print("\n".join(problems))
+        sys.exit(1)
+    print("Nothing unresolved: every wikilink points to a note, and no note name is used twice.")
+
+
+COMMANDS = {"find": cmd_find, "show": cmd_show, "links": cmd_links, "qa": cmd_qa, "check": cmd_check}
+
+
+def main():
+    if hasattr(signal, "SIGPIPE"):
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        print(__doc__.strip())
+        sys.exit(0 if len(sys.argv) < 2 else 1)
+    if not VAULT.is_dir():
+        fail(f"Vault not found at {rel(VAULT)}")
+    COMMANDS[sys.argv[1]](sys.argv[2:])
+
+
+if __name__ == "__main__":
+    main()
