@@ -35,6 +35,7 @@ Name dated files `YYYY-MM-DD.md`. Put new things in the folder above that fits; 
 - Anything from outside the repo comes through an MCP server, so any engine can use it.
 - Commit what you write with a short message, such as `day: 2026-10-09`. Never push, rewrite history or delete files unless I ask.
 - An unattended run (a routine or timer) gets this repo only, no connectors, and pushes to its own branch, never to `master`.
+- One exception: the "Weekly job pack" scheduled task (Saturdays, Nov 7 to Dec 19, 2026) may read Gmail, read-only. It never sends, replies, labels, archives, deletes or marks mail read.
 
 ### 2. No secrets in the repo
 
