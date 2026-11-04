@@ -4,3 +4,10 @@
 *.key
 *.pem
 secrets/
+
+# Obsidian window layout and local state, at any depth
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/workspaces.json
+**/.obsidian/cache
+**/.trash/

@@ -17,9 +17,10 @@ notes/weekly/        weekly reviews
 research/            research briefs, each ending in a recommendation
 jobs/                criteria.md, lookout.md, tracker.csv
 jobs/cv/             master.md and tailored versions
+jobs/interview-prep/ Interview Prep Book, an Obsidian vault; read it through the book skill
 accounts/            inventory.csv for the account and subscription cleanup
 personal/            habits.csv, budget.csv
-bin/                 scripts, including the runner bin/run
+bin/                 scripts, including the runner bin/run and bin/book
 .claude/skills/      one folder per workflow, each with a SKILL.md
 ```
 
