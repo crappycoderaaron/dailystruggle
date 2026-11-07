@@ -90,6 +90,34 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 | [[Outreach Message]] | Recruiter note, before and after the demo project |
 | [[Change Log]] | How the resume was tailored and what's still open |
 
+### 08 Siemens Application (Software Developer C#/.NET, Chennai hybrid)
+| Note | In one line |
+|---|---|
+| [[Siemens JD Analysis]] | What the Siveillance role needs vs what you have, and what to ask the recruiter |
+| [[Siemens Interview Questions]] | Likely C#, SQL Server, testing and debugging questions with answers from your real work |
+| [[Siemens Gap-Closing Plan]] | Unit testing, Visual Studio debugging, core dumps, XML: what to learn and how to say it honestly |
+
+### 09 Techedge Application (Dot Net Developer, Chennai hybrid)
+| Note | In one line |
+|---|---|
+| [[Techedge JD Analysis]] | What the backend role needs vs what you have, and what to ask the recruiter |
+| [[Techedge Interview Questions]] | Likely C# backend, REST, gRPC, database, messaging and CI/CD questions with answers from your real work |
+| [[Techedge Gap-Closing Plan]] | REST API, gRPC, queues, other databases, pipelines: what to learn and how to say it honestly |
+
+### 10 Netrix Global Application (Full-Stack Developer, remote)
+| Note | In one line |
+|---|---|
+| [[Netrix JD Analysis]] | What the client-facing C#/.NET full-stack role needs vs what you have, and what to ask the recruiter |
+| [[Netrix Interview Questions]] | Likely C#, API, security, Azure and client-facing questions with answers from your real work |
+| [[Netrix Gap-Closing Plan]] | API design, client-facing work, wider Microsoft stack: what to learn and how to say it honestly |
+
+### 11 AvenData Application (AI Full Stack Developer, remote)
+| Note | In one line |
+|---|---|
+| [[AvenData JD Analysis]] | What the .NET + Angular + AI role needs vs what you have, and what to ask the recruiter |
+| [[AvenData Interview Questions]] | Likely .NET, Angular, RAG and LLM questions with answers from your real work |
+| [[AvenData Gap-Closing Plan]] | Calling an LLM from .NET, REST API design: what to learn and how to say it honestly |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|
