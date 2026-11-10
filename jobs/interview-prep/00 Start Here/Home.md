@@ -90,6 +90,14 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 | [[Outreach Message]] | Recruiter note, before and after the demo project |
 | [[Change Log]] | How the resume was tailored and what's still open |
 
+### 08 Chargebee (Senior Software Engineer: Payments and Platform Engineering)
+| Note | In one line |
+|---|---|
+| [[Chargebee JD Analysis]] | Two roles, what each asks for vs what you have |
+| [[Chargebee Gap-Closing Plan]] | Topic cards that switch between listen, watch, read, do and say |
+| [[Payments Backend Stories]] | Eight narrated stories: idempotency, webhooks, retries, queues, tenants, ledgers, observability |
+| [[Chargebee Interview Questions]] | Likely questions by topic, each ending with where you did it |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|
