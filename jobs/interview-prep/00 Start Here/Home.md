@@ -90,6 +90,34 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 | [[Outreach Message]] | Recruiter note, before and after the demo project |
 | [[Change Log]] | How the resume was tailored and what's still open |
 
+### 08 UPS (.NET Developer, Full Stack)
+| Note | In one line |
+|---|---|
+| [[JD Analysis]] | What UPS needs vs what you have; things to ask the recruiter |
+| [[Interview Questions]] | Likely questions for the next technical round, with answers from your real work |
+| [[Gap-Closing Plan]] | Entity Framework, MVC, Azure Functions and Graph API: what to read and what to say |
+
+### 09 Code Vyasa (Senior Full Stack Developer, .NET Core and React)
+| Note | In one line |
+|---|---|
+| [[JD Analysis]] | What Code Vyasa needs vs what you have; things to ask the recruiter |
+| [[Interview Questions]] | Likely questions on .NET Core, React, SQL, Azure and REST, with answers from your real work |
+| [[Gap-Closing Plan]] | React depth, JavaScript/HTML/CSS and API controllers: what to read and what to say |
+
+### 10 Unnamed FMCG Client (Software Engineer III, C# ASP.NET Core and Angular or React)
+| Note | In one line |
+|---|---|
+| [[JD Analysis]] | What the role needs vs what you have; client unnamed, so no company research; things to ask the recruiter |
+| [[Interview Questions]] | Likely questions on C#, ASP.NET Core, Angular and React, SQL and delivery, with answers from your real work |
+| [[Gap-Closing Plan]] | AngularJS, React depth, testing and the unexplained "NSS" tag: what to read and what to say |
+
+### 11 Virtusa (.NET Full Stack Developer, via Selsoft Tech)
+| Note | In one line |
+|---|---|
+| [[JD Analysis]] | What the role needs vs what you have; short mail summary; things to ask the recruiter |
+| [[Interview Questions]] | Likely questions on .NET Core, Web API, Angular or React, SQL, CI/CD and AKS, with answers from your real work |
+| [[Gap-Closing Plan]] | AKS, CI/CD ownership, OCI, healthcare and the Chennai notice condition: what to read and what to say |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|
