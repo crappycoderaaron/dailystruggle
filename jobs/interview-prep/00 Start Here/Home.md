@@ -50,6 +50,8 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 | [[LINQ]] | Unified query syntax over collections and databases; deferred execution |
 | [[ORM and EF Core]] | Mapping tables to objects; DbContext, tracking, migrations, performance |
 | [[Dependency Injection]] | Supplying dependencies from outside; lifetimes and the container |
+| [[OOP Basics]] | Encapsulation, abstraction, inheritance and polymorphism, with small C# examples |
+| [[Access Modifiers]] | Who can use a type or member: public, private, protected, internal and their combinations |
 | [[SOLID]] | Five design principles for changeable, testable code |
 | [[Design Patterns]] | Named solutions: Singleton, Factory, Strategy, Decorator, Repository, Builder |
 | [[DLL and Assemblies]] | The compiled unit of .NET: IL + metadata; versioning and conflicts |
