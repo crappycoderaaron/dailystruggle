@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Before rebooting after a kernel update: is the NVIDIA driver built (and signed) for the new kernel?
+# Usage: bin/kernel-check [kernel-version]    Read-only; it changes nothing on the system.
+# Exit code 0 = safe to reboot into the newest kernel, 1 = not yet (it says why and what to run).
+set -u
+
+newest="${1:-$(rpm -q kernel-core --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' 2>/dev/null | sort -V | tail -n 1)}"
+if [ -z "$newest" ]; then
+  echo "Could not find an installed kernel-core package. Is this Fedora?"
+  exit 1
+fi
+
+echo "Running kernel:   $(uname -r)"
+echo "Newest installed: $newest"
+status=0
+
+if ! rpm -q akmod-nvidia >/dev/null 2>&1; then
+  echo "PROBLEM: akmod-nvidia is not installed, so new kernels get no NVIDIA driver built for them."
+  echo "  Fix: sudo dnf install akmod-nvidia"
+  status=1
+fi
+
+if pgrep -x akmods >/dev/null 2>&1 || pgrep -f 'akmodsbuild' >/dev/null 2>&1; then
+  echo "WAIT: akmods is still building a module right now. Run this check again in a few minutes."
+  exit 1
+fi
+
+module=""
+if modinfo -k "$newest" -n nvidia >/dev/null 2>&1; then
+  module="$(modinfo -k "$newest" -n nvidia)"
+else
+  module="$(find "/lib/modules/$newest" -name 'nvidia.ko*' 2>/dev/null | head -n 1)"
+fi
+
+if [ -n "$module" ]; then
+  echo "OK: NVIDIA module found for $newest"
+  echo "    $module"
+  if command -v mokutil >/dev/null 2>&1 && mokutil --sb-state 2>/dev/null | grep -qi 'SecureBoot enabled'; then
+    signer="$(modinfo -F signer "$module" 2>/dev/null)"
+    if [ -n "$signer" ]; then
+      echo "OK: Secure Boot is on and the module is signed by: $signer"
+    else
+      echo "PROBLEM: Secure Boot is on but the module is not signed, so it will not load."
+      echo "  Fix: check your akmods MOK key is enrolled (sudo mokutil --list-enrolled), then rebuild:"
+      echo "       sudo akmods --force --kernels $newest"
+      status=1
+    fi
+  fi
+else
+  echo "PROBLEM: no NVIDIA module is built for $newest yet. Rebooting into it can give a blank screen."
+  echo "  Fix: sudo akmods --force --kernels $newest"
+  echo "       then run bin/kernel-check again and reboot only when it says OK."
+  status=1
+fi
+
+count="$(rpm -q kernel-core 2>/dev/null | wc -l)"
+echo "Kernels installed: $count. Keep at least two, so the boot menu can fall back to the older one."
+if [ "$status" -eq 0 ]; then
+  echo "Safe to reboot."
+fi
+exit "$status"

@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""File handling for the job skills (lookout, job-log, tailor, recruiter-week). The model judges; this script reads and writes.
+
+Usage: python3 bin/jobs <command> [argument]
+
+  lookout-seen <id>        exit 0 and print "seen" if a lead with this id is already in jobs/lookout.md
+  lookout-add '<json>'     add one lead to the top of jobs/lookout.md
+                           keys: id, found, role, company, where, kind, fit, link
+  log-add '<json>'         add one application to jobs/tracker.csv, skipping a duplicate
+                           keys: company, role, link, stage, date, next_step, source, notes
+  log-update <key> '<json>'  change fields of the row whose link, or "company / role", matches <key>
+  log-list [stage]         print the tracker, optionally only one stage
+  last-sync <source>       print the newest date logged from that source (for job-log sync)
+  week [days]              print the week file path (jobs/weekly/YYYY-Www.md) and the date range covered
+  posting-path '<json>'    print a free file path in jobs/postings/ for keys: date, company, role
+  postings                 list saved postings, each marked prepared (has a Checklist) or not prepared
+
+Dates are YYYY-MM-DD. Python 3 standard library only. Never deletes a row.
+"""
+import csv
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JOBS = ROOT / "jobs"
+LOOKOUT = JOBS / "lookout.md"
+TRACKER = JOBS / "tracker.csv"
+WEEKLY = JOBS / "weekly"
+POSTINGS = JOBS / "postings"
+PREPARED_MARK = "## Checklist"
+
+TRACKER_COLS = ["company", "role", "link", "stage", "date", "next_step", "source", "notes"]
+LOOKOUT_COLS = ["found", "role", "company", "where", "kind", "fit", "link", "id"]
+LOOKOUT_HEAD = """# Job lookout
+
+Leads gathered by the lookout skill when I run it. Newest first. Fit is described in words.
+Nothing here is a reminder; delete a row once it no longer matters.
+
+| Found | Role | Company | Where | Kind | Fit in a sentence | Link | Id |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+"""
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(1)
+
+
+def parse_json(raw):
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as e:
+        fail(f"Not valid JSON: {e}")
+    if not isinstance(value, dict):
+        fail("Expected a JSON object.")
+    return value
+
+
+def cell(text):
+    """Make a value safe for one Markdown table cell."""
+    return str(text or "").replace("|", "/").replace("\n", " ").strip()
+
+
+def ensure_lookout():
+    JOBS.mkdir(exist_ok=True)
+    if not LOOKOUT.exists():
+        LOOKOUT.write_text(LOOKOUT_HEAD, encoding="utf-8")
+
+
+def lookout_ids():
+    if not LOOKOUT.exists():
+        return set()
+    ids = set()
+    for line in LOOKOUT.read_text(encoding="utf-8").splitlines():
+        parts = [p.strip() for p in line.strip().strip("|").split("|")]
+        if len(parts) == len(LOOKOUT_COLS):
+            ids.add(parts[-1].strip("`"))
+    return ids
+
+
+def cmd_lookout_seen(args):
+    if not args:
+        fail("Usage: python3 bin/jobs lookout-seen <id>")
+    if args[0] in lookout_ids():
+        print("seen")
+        return
+    print("new")
+    sys.exit(2)
+
+
+def cmd_lookout_add(args):
+    if not args:
+        fail("Usage: python3 bin/jobs lookout-add '<json>'")
+    lead = parse_json(args[0])
+    missing = [k for k in ("id", "found", "role", "link") if not lead.get(k)]
+    if missing:
+        fail("Missing keys: " + ", ".join(missing))
+    if not DATE.match(lead["found"]):
+        fail("found must be YYYY-MM-DD")
+    ensure_lookout()
+    if lead["id"] in lookout_ids():
+        print(f"Already in the lookout: {lead['id']}")
+        return
+    row = "| " + " | ".join([
+        cell(lead["found"]), cell(lead["role"]), cell(lead.get("company")), cell(lead.get("where")),
+        cell(lead.get("kind")), cell(lead.get("fit")), f"[open]({cell(lead['link'])})", f"`{cell(lead['id'])}`",
+    ]) + " |"
+    lines = LOOKOUT.read_text(encoding="utf-8").split("\n")
+    sep = next((i for i, l in enumerate(lines) if l.startswith("| ---")), None)
+    if sep is None:
+        fail("jobs/lookout.md has no table separator row; fix the file by hand.")
+    lines.insert(sep + 1, row)
+    LOOKOUT.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Added: {lead['role']} at {lead.get('company') or 'unknown company'}")
+
+
+def read_tracker():
+    if not TRACKER.exists():
+        return []
+    with TRACKER.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_tracker(rows):
+    JOBS.mkdir(exist_ok=True)
+    with TRACKER.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=TRACKER_COLS, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, "") for c in TRACKER_COLS})
+
+
+def row_key(r):
+    return (r.get("company", "").strip().lower(), r.get("role", "").strip().lower())
+
+
+def matches(r, key):
+    key = key.strip().lower()
+    if r.get("link") and r["link"].strip().lower() == key:
+        return True
+    return f"{r.get('company', '')} / {r.get('role', '')}".strip().lower() == key
+
+
+def cmd_log_add(args):
+    if not args:
+        fail("Usage: python3 bin/jobs log-add '<json>'")
+    new = parse_json(args[0])
+    if not new.get("company") or not new.get("role"):
+        fail("company and role are required")
+    if new.get("date") and not DATE.match(new["date"]):
+        fail("date must be YYYY-MM-DD")
+    new.setdefault("stage", "applied")
+    rows = read_tracker()
+    for r in rows:
+        same_link = new.get("link") and r.get("link") == new["link"]
+        if same_link or row_key(r) == row_key(new):
+            print(f"Already logged: {r['company']} / {r['role']} ({r.get('stage', '')}, {r.get('date', '')})")
+            return
+    rows.append(new)
+    write_tracker(rows)
+    print(f"Logged: {new['company']} / {new['role']} as {new['stage']}")
+
+
+def cmd_log_update(args):
+    if len(args) < 2:
+        fail("Usage: python3 bin/jobs log-update <link or 'company / role'> '<json>'")
+    change = parse_json(args[1])
+    bad = [k for k in change if k not in TRACKER_COLS]
+    if bad:
+        fail("Unknown fields: " + ", ".join(bad))
+    rows = read_tracker()
+    hits = [r for r in rows if matches(r, args[0])]
+    if not hits:
+        fail(f"No row matches '{args[0]}'. Try: python3 bin/jobs log-list")
+    if len(hits) > 1:
+        fail(f"'{args[0]}' matches {len(hits)} rows; use the link instead.")
+    hits[0].update(change)
+    write_tracker(rows)
+    print(f"Updated: {hits[0]['company']} / {hits[0]['role']}")
+
+
+def cmd_log_list(args):
+    rows = read_tracker()
+    if args:
+        rows = [r for r in rows if r.get("stage", "").lower() == args[0].lower()]
+    if not rows:
+        print("Nothing logged" + (f" at stage '{args[0]}'." if args else "."))
+        return
+    for r in sorted(rows, key=lambda r: r.get("date", ""), reverse=True):
+        nxt = f" | next: {r['next_step']}" if r.get("next_step") else ""
+        print(f"{r.get('date', ''):10}  {r['company']} / {r['role']}  [{r.get('stage', '')}]{nxt}")
+
+
+def cmd_last_sync(args):
+    if not args:
+        fail("Usage: python3 bin/jobs last-sync <source>")
+    dates = [r["date"] for r in read_tracker() if r.get("source", "").lower() == args[0].lower() and r.get("date")]
+    print(max(dates) if dates else "none")
+
+
+def slug(text, limit=40):
+    s = re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+    return s[:limit].rstrip("-") or "unknown"
+
+
+def cmd_week(args):
+    days = 7
+    if args:
+        if not args[0].isdigit() or not 1 <= int(args[0]) <= 60:
+            fail("days must be a whole number from 1 to 60")
+        days = int(args[0])
+    today = dt.date.today()
+    year, week, _ = today.isocalendar()
+    path = WEEKLY / f"{year}-W{week:02d}.md"
+    start = today - dt.timedelta(days=days - 1)
+    print(json.dumps({
+        "path": path.relative_to(ROOT).as_posix(),
+        "exists": path.exists(),
+        "from": start.isoformat(),
+        "to": today.isoformat(),
+        "days": days,
+        "gmail": f"newer_than:{days}d",
+    }))
+
+
+def cmd_posting_path(args):
+    if not args:
+        fail("Usage: python3 bin/jobs posting-path '<json>'")
+    info = parse_json(args[0])
+    date = info.get("date") or dt.date.today().isoformat()
+    if not DATE.match(date):
+        fail("date must be YYYY-MM-DD")
+    if not info.get("role"):
+        fail("role is required")
+    base = f"{date}-{slug(info.get('company'), 30)}-{slug(info['role'])}"
+    POSTINGS.mkdir(parents=True, exist_ok=True)
+    path, n = POSTINGS / f"{base}.md", 2
+    while path.exists():
+        path, n = POSTINGS / f"{base}-{n}.md", n + 1
+    print(path.relative_to(ROOT).as_posix())
+
+
+def cmd_postings(args):
+    files = sorted(POSTINGS.glob("*.md"), reverse=True) if POSTINGS.is_dir() else []
+    if not files:
+        print("No saved postings.")
+        return
+    for f in files:
+        state = "prepared" if PREPARED_MARK in f.read_text(encoding="utf-8") else "not prepared"
+        print(f"{state:13} {f.relative_to(ROOT).as_posix()}")
+
+
+COMMANDS = {
+    "lookout-seen": cmd_lookout_seen, "lookout-add": cmd_lookout_add, "log-add": cmd_log_add,
+    "log-update": cmd_log_update, "log-list": cmd_log_list, "last-sync": cmd_last_sync,
+    "week": cmd_week, "posting-path": cmd_posting_path, "postings": cmd_postings,
+}
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        print(__doc__.strip())
+        sys.exit(0 if len(sys.argv) < 2 else 1)
+    COMMANDS[sys.argv[1]](sys.argv[2:])
+
+
+if __name__ == "__main__":
+    main()

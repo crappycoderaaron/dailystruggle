@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Link the user-level skills and agents kept in this repo (.claude/user/) into ~/.claude,
+# so they work in every project while Git keeps the only copy.
+# Usage: bin/install-claude-user [--dry-run]
+# Safe to run again. Anything already in ~/.claude with the same name is moved aside as <name>.bak-<time>.
+set -euo pipefail
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+src="$repo/.claude/user"
+dest="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+dry=0
+[ "${1:-}" = "--dry-run" ] && dry=1
+
+if [ ! -d "$src" ]; then
+  echo "Nothing to link: $src does not exist."
+  exit 1
+fi
+
+stamp="$(date +%Y%m%d%H%M%S)"
+
+link() {
+  local from="$1" to="$2"
+  if [ -L "$to" ] && [ "$(readlink "$to")" = "$from" ]; then
+    echo "already linked  $to"
+    return
+  fi
+  if [ -e "$to" ] || [ -L "$to" ]; then
+    echo "moved aside     $to -> $to.bak-$stamp"
+    [ "$dry" -eq 1 ] || mv "$to" "$to.bak-$stamp"
+  fi
+  echo "linked          $to -> $from"
+  [ "$dry" -eq 1 ] || ln -s "$from" "$to"
+}
+
+[ "$dry" -eq 1 ] && echo "(dry run: nothing is changed)"
+[ "$dry" -eq 1 ] || mkdir -p "$dest/skills" "$dest/agents"
+
+if [ -d "$src/skills" ]; then
+  for dir in "$src"/skills/*/; do
+    [ -f "$dir/SKILL.md" ] || continue
+    name="$(basename "$dir")"
+    link "${dir%/}" "$dest/skills/$name"
+  done
+fi
+
+if [ -d "$src/agents" ]; then
+  for file in "$src"/agents/*.md; do
+    [ -f "$file" ] || continue
+    link "$file" "$dest/agents/$(basename "$file")"
+  done
+fi
