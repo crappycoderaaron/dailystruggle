@@ -21,7 +21,7 @@ Wallet Management Platform, Fintech Startup | 11/2025 – 08/2026
 ### Software Developer | New American Funding India Pvt Ltd.
 Direct Mortgage Lender, Fintech | 02/2023 – 09/2025
 
-- Built and maintained applications using Angular, React Js, TypeScript and C# .NET Framework with Azure Cloud Services and Azure DevOps in an Agile environment.
+- Built and maintained applications using Angular, React Js, TypeScript and C# .NET Core with Azure Cloud Services and Azure DevOps in an Agile environment.
 - Improved frontend performance through advanced state and store management.
 - Contributed to a microservices-based architecture, improving scalability and maintainability.
 - Delivered features independently, mentored junior developers, and collaborated with product, QA and UX teams.
