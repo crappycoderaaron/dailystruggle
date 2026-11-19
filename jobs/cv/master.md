@@ -24,6 +24,7 @@ Direct Mortgage Lender, Fintech | 02/2023 – 09/2025
 - Built and maintained applications using Angular, React Js, TypeScript and C# .NET Core with Azure Cloud Services and Azure DevOps in an Agile environment.
 - Improved frontend performance through advanced state and store management.
 - Contributed to a microservices-based architecture, improving scalability and maintainability.
+- Wrote unit test cases with NUnit.
 - Delivered features independently, mentored junior developers, and collaborated with product, QA and UX teams.
 
 ### Associate Software Developer | New American Funding India Pvt Ltd.
@@ -47,6 +48,7 @@ Local LLMs, RAG, FastAPI, ChromaDB, Docker | AI-assisted development | github.co
 pywebview, pythonnet, WebSockets | AI-assisted development | github.com/crappycoderaaron/docky
 
 - Built a desktop dashboard that streams live hardware stats over WebSockets, packaged as a Windows installer.
+- Added a customizable quick-apps window to launch apps from the dashboard.
 
 ## Education
 
@@ -55,7 +57,7 @@ Bachelor of Engineering in Electrical and Electronics | Dhaanish Ahmed College o
 ## Technical skills
 
 - **Languages:** C#, TypeScript, PHP, SQL
-- **Frameworks:** .NET Core, .NET 6 (Razor), .NET Framework, Angular, React Js, Laravel
+- **Frameworks:** .NET Core, .NET 6 (Razor), .NET Framework, Angular, React Js, Laravel, NUnit
 - **Databases:** SQL (queries, stored procedures), Cosmos DB
 - **Tools / Cloud:** Azure Cloud Services, Azure DevOps, Docker, Git, GitHub, Angular CLI, Claude Code, MCP, Microservices architecture
 - **Soft skills:** Feature ownership, stakeholder collaboration, mentoring, cross-team work with product, QA and UX, Agile delivery
