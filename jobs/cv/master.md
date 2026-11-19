@@ -35,19 +35,14 @@ Direct Mortgage Lender, Fintech | 08/2022 – 02/2023
 ## Projects
 
 ### Dailystruggle – Automated Claude Notetaker
-Claude Code, Git | github.com/crappycoderaaron/dailystruggle
+Claude Code, Git, MCP | github.com/crappycoderaaron/dailystruggle
 
 - Designed an AI-driven workflow in which Claude reads and writes a Git-backed notebook, with custom commands for daily logs, job-search tracking and saved research, so every session starts with stored context.
-
-### TwentyOne – Local Private AI Assistant
-Python, FastAPI, ChromaDB, Docker | AI-assisted development | github.com/crappycoderaaron/TwentyOne
-
-- Built a fully offline RAG assistant: a FastAPI service running local LLMs for chat, image questions and embeddings.
-- Added a keyword router that selects heavy or normal model paths, and PDF ingestion into a ChromaDB vector store.
-- Containerized with Docker Compose variants for NVIDIA (CUDA 12.4), AMD and CPU, configured through .env.
+- Wrote Claude Code skills and a sub-agent for daily planning, research briefs, job tracking, CV tailoring and interview prep, governed by an AGENTS.md rulebook that keeps secrets out of the repo.
+- Built command-line helper scripts that do the file handling, such as search over an Obsidian notes vault, so the model only judges and drafts; connected Gmail and Indeed through MCP.
 
 ### Docky – Windows Hardware Dashboard
-Python, Flask-SocketIO, pywebview, pythonnet | AI-assisted development | github.com/crappycoderaaron/docky
+pywebview, pythonnet, WebSockets | AI-assisted development | github.com/crappycoderaaron/docky
 
 - Built a desktop dashboard streaming live system stats over WebSockets to an HTML UI in a pywebview window.
 - Read hardware sensor temperatures through pythonnet, and added app launching and music controls.
@@ -59,8 +54,8 @@ Bachelor of Engineering in Electrical and Electronics | Dhaanish Ahmed College o
 
 ## Technical skills
 
-- **Languages:** C#, TypeScript, Python, PHP, SQL
-- **Frameworks:** .NET Core, .NET 6 (Razor), .NET Framework, Angular, React Js, Laravel, FastAPI, Flask
-- **Databases:** SQL (queries, stored procedures), Cosmos DB, ChromaDB
-- **Tools / Cloud:** Azure Cloud Services, Azure DevOps, Docker, Git, GitHub, Angular CLI, Claude Code, Microservices architecture
+- **Languages:** C#, TypeScript, PHP, SQL
+- **Frameworks:** .NET Core, .NET 6 (Razor), .NET Framework, Angular, React Js, Laravel
+- **Databases:** SQL (queries, stored procedures), Cosmos DB
+- **Tools / Cloud:** Azure Cloud Services, Azure DevOps, Docker, Git, GitHub, Angular CLI, Claude Code, MCP, Microservices architecture
 - **Soft skills:** Feature ownership, stakeholder collaboration, mentoring, cross-team work with product, QA and UX, Agile delivery
