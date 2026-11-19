@@ -24,7 +24,6 @@ Direct Mortgage Lender, Fintech | 02/2023 – 09/2025
 - Built and maintained applications using Angular, React Js, TypeScript and C# .NET Framework with Azure Cloud Services and Azure DevOps in an Agile environment.
 - Improved frontend performance through advanced state and store management.
 - Contributed to a microservices-based architecture, improving scalability and maintainability.
-- Optimized Cosmos DB queries for large-scale financial data.
 - Delivered features independently, mentored junior developers, and collaborated with product, QA and UX teams.
 
 ### Associate Software Developer | New American Funding India Pvt Ltd.
@@ -35,18 +34,14 @@ Direct Mortgage Lender, Fintech | 08/2022 – 02/2023
 ## Projects
 
 ### Dailystruggle – Automated Claude Notetaker
-Claude Code, Git, MCP | github.com/crappycoderaaron/dailystruggle
+Claude Code, MCP | github.com/crappycoderaaron/dailystruggle
 
-- Designed an AI-driven workflow in which Claude reads and writes a Git-backed notebook, with custom commands for daily logs, job-search tracking and saved research, so every session starts with stored context.
-- Wrote Claude Code skills and a sub-agent for daily planning, research briefs, job tracking, CV tailoring and interview prep, governed by an AGENTS.md rulebook that keeps secrets out of the repo.
-- Built command-line helper scripts that do the file handling, such as search over an Obsidian notes vault, so the model only judges and drafts; connected Gmail and Indeed through MCP.
+- Built a Claude Code workflow over a Git-backed notebook, with custom skills and a sub-agent for daily planning, research, job tracking and CV tailoring.
 
 ### Docky – Windows Hardware Dashboard
 pywebview, pythonnet, WebSockets | AI-assisted development | github.com/crappycoderaaron/docky
 
-- Built a desktop dashboard streaming live system stats over WebSockets to an HTML UI in a pywebview window.
-- Read hardware sensor temperatures through pythonnet, and added app launching and music controls.
-- Packaged as an Inno Setup Windows installer, with a Docker dev mode using mock stats for Linux.
+- Built a desktop dashboard that streams live hardware stats over WebSockets, packaged as a Windows installer.
 
 ## Education
 
