@@ -5,7 +5,7 @@
 
 ## Professional summary
 
-.NET Full Stack Developer with 4 years of fintech experience across mortgage lending and wallet management platforms, building with C# .NET, Angular, React, SQL and Cosmos DB on Azure Cloud Services. Owns features end to end as SME and point of contact, from requirements through deployment, in Agile teams. Optimizes frontend state management and database queries, mentors junior developers, and builds AI-assisted workflows with Claude Code.
+.NET Full Stack Developer with 4 years of fintech experience across mortgage lending and wallet management platforms, building with C# .NET, Angular, React, SQL and Cosmos DB on Azure Cloud Services. Owns features end to end as SME and point of contact, from requirements through deployment, in Agile teams. Optimizes frontend state management and database queries, mentors junior developers, and builds AI-assisted workflows with Claude Code. Delivers complex features independently, with strengths in system design and performance optimization.
 
 ## Professional experience
 
@@ -31,12 +31,17 @@ Direct Mortgage Lender, Fintech | 08/2022 – 02/2023
 
 - Contributed to feature development, bug fixes and enhancements across multiple modules, supporting senior developers on system architecture and workflows.
 
-## Projects
+## Personal Projects
 
 ### Dailystruggle – Automated Claude Notetaker
 Claude Code, MCP | github.com/crappycoderaaron/dailystruggle
 
 - Built a Claude Code workflow over a Git-backed notebook, with custom skills and a sub-agent for daily planning, research, job tracking and CV tailoring.
+
+### TwentyOne – Local Private AI Assistant
+Local LLMs, RAG, FastAPI, ChromaDB, Docker | AI-assisted development | github.com/crappycoderaaron/TwentyOne
+
+- Built a fully offline AI assistant that runs local LLMs for chat, image questions and PDF search, containerized with Docker for NVIDIA, AMD and CPU.
 
 ### Docky – Windows Hardware Dashboard
 pywebview, pythonnet, WebSockets | AI-assisted development | github.com/crappycoderaaron/docky
