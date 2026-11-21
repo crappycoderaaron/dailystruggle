@@ -98,6 +98,36 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 | [[Payments Backend Stories]] | Eight narrated stories: idempotency, webhooks, retries, queues, tenants, ledgers, observability |
 | [[Chargebee Interview Questions]] | Likely questions by topic, each ending with where you did it |
 
+### 09 Genspark / Krones (.NET Developer: C#, ASP.NET Core, Web API)
+| Note | In one line |
+|---|---|
+| [[Genspark JD Analysis]] | What the job needs vs what you have; what to confirm with the recruiter |
+| [[Genspark Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[Genspark Live Coding Practice]] | Problems set first, answers collapsed: C# OOP, LINQ, debugging, Web API, SQL, MongoDB |
+| [[Genspark Gap-Closing Plan]] | MongoDB and live coding without AI |
+| [[MongoDB for SQL Server Developers]] | Documents, queries and indexes for someone who knows SQL Server |
+
+### 10 MSC Technology (Senior Dot Net Software Developer: Angular, ASP.NET Core, Cosmos DB)
+| Note | In one line |
+|---|---|
+| [[MSC Technology JD Analysis]] | What the job needs vs what you have; what to confirm with the recruiter |
+| [[MSC Technology Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[MSC Technology Gap-Closing Plan]] | Angular unit testing, Sass and Bootstrap, and saying your security and pattern work honestly |
+
+### 11 Siemens (Software Developer C# / .NET, via Sunovaa Tech)
+| Note | In one line |
+|---|---|
+| [[Siemens JD Analysis]] | What the job needs vs what you have; what to confirm with the recruiter |
+| [[Siemens Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[Siemens Gap-Closing Plan]] | C# unit testing, XML, Visual Studio dump debugging and saying the gaps honestly |
+
+### 12 Trinity MNC Dev Support (.NET Development Support Engineer, via Trinity Consulting Services)
+| Note | In one line |
+|---|---|
+| [[Trinity MNC JD Analysis]] | What the job needs vs what you have; the client is unnamed, so what to confirm with the recruiter |
+| [[Trinity MNC Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[Trinity MNC Gap-Closing Plan]] | Postman, Web API by name and production support, and saying them honestly |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|
