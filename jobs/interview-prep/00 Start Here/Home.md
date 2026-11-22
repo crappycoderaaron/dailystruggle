@@ -98,6 +98,11 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 | [[Payments Backend Stories]] | Eight narrated stories: idempotency, webhooks, retries, queues, tenants, ledgers, observability |
 | [[Chargebee Interview Questions]] | Likely questions by topic, each ending with where you did it |
 
+### 09 Genworx (.NET Developer, 15-minute live coding round)
+| Note | In one line |
+|---|---|
+| [[CSharp Live Coding Booklet]] | 55 coding problems with tested answers: strings, arrays, LINQ, OOP, Web API, SQL, MongoDB, spot the bug |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|
