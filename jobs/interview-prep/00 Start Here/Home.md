@@ -103,6 +103,24 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 |---|---|
 | [[CSharp Live Coding Booklet]] | 55 coding problems with tested answers: strings, arrays, LINQ, OOP, Web API, SQL, MongoDB, spot the bug |
 
+### 10 Flipkoins (Senior Dot Net Developer, remote)
+| Note | In one line |
+|---|---|
+| [[Flipkoins JD Analysis]] | What the Indeed summary says, what is unknown, what to ask |
+| [[Flipkoins Interview Questions]] | Likely .NET, Azure and fintech questions, each ending with where you did it |
+
+### 11 Desirous (Dot Net Developer, Chennai hybrid)
+| Note | In one line |
+|---|---|
+| [[Desirous JD Analysis]] | What the Indeed summary says, what is unknown, what to ask |
+| [[Desirous Interview Questions]] | Likely .NET and SQL questions, each ending with where you did it |
+
+### 12 Codemind (Dot Net Developer, Chennai in person)
+| Note | In one line |
+|---|---|
+| [[Codemind JD Analysis]] | Staffing firm, what the Indeed summary says, what is unknown, what to ask |
+| [[Codemind Interview Questions]] | Likely .NET, SQL and AI-workflow questions, each ending with where you did it |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|

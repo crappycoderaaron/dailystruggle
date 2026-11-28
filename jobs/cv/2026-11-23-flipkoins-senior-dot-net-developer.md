@@ -1,0 +1,79 @@
+# Arunbarathi S
+
+.NET Full Stack Developer | C#, Azure, Fintech
++91 9629432009 | s.arunbarathi30@gmail.com | github.com/crappycoderaaron
+
+## Professional summary
+
+.NET Full Stack Developer with 4 years in fintech, across mortgage lending and wallet management platforms. Builds with C# .NET, Angular, SQL and Cosmos DB on Azure Cloud Services, with Azure DevOps in Agile teams. Owns features end to end as SME and point of contact, from requirements through deployment, and mentors junior developers. Optimizes SQL queries and frontend state management, and works with Claude Code.
+
+## Professional experience
+
+### Software Engineer | TNW Optimal Innovation LLC-SPC
+Wallet Management Platform, Fintech Startup | 11/2025 – 08/2026
+
+- Developed a wallet system using .NET 6 (Razor), Laravel and SQL, enabling secure deposit and withdrawal workflows.
+- Owned end-to-end feature delivery as SME and point of contact for product stakeholders.
+- Built a cron-based audit notification service with Email and Telegram integration.
+- Optimized SQL queries and stored procedures, improving performance and reliability.
+- Applied AI tools to speed up development and debugging.
+
+### Software Developer | New American Funding India Pvt Ltd.
+Direct Mortgage Lender, Fintech | 02/2023 – 09/2025
+
+- Built and maintained applications using C# .NET Core, Angular, React Js and TypeScript with Azure Cloud Services and Azure DevOps in an Agile environment.
+- Contributed to a microservices-based architecture, improving scalability and maintainability.
+- Improved frontend performance through advanced state and store management.
+- Delivered features independently, mentored junior developers, and collaborated with product, QA and UX teams.
+
+### Associate Software Developer | New American Funding India Pvt Ltd.
+Direct Mortgage Lender, Fintech | 08/2022 – 02/2023
+
+- Contributed to feature development, bug fixes and enhancements across multiple modules, supporting senior developers on system architecture and workflows.
+
+## Personal Projects
+
+### Dailystruggle – Automated Claude Notetaker
+Claude Code, MCP | github.com/crappycoderaaron/dailystruggle
+
+- Built a Claude Code workflow over a Git-backed notebook, with custom skills and a sub-agent for daily planning, research, job tracking and CV tailoring.
+
+### TwentyOne – Local Private AI Assistant
+Local LLMs, RAG, FastAPI, ChromaDB, Docker | AI-assisted development | github.com/crappycoderaaron/TwentyOne
+
+- Built a fully offline AI assistant that runs local LLMs for chat, image questions and PDF search, containerized with Docker for NVIDIA, AMD and CPU.
+
+### Docky – Windows Hardware Dashboard
+pywebview, pythonnet, WebSockets | AI-assisted development | github.com/crappycoderaaron/docky
+
+- Built a desktop dashboard that streams live hardware stats over WebSockets, packaged as a Windows installer.
+
+## Education
+
+Bachelor of Engineering in Electrical and Electronics | Dhaanish Ahmed College of Engineering | 09/2018 – 07/2022
+
+## Technical skills
+
+- **Languages:** C#, SQL, TypeScript, PHP
+- **Frameworks:** .NET Core, .NET 6 (Razor), .NET Framework, Angular, React Js, Laravel
+- **Databases:** SQL (queries, stored procedures), Cosmos DB
+- **Tools / Cloud:** Azure Cloud Services, Azure DevOps, Microservices architecture, Docker, Git, GitHub, Angular CLI, Claude Code, MCP
+- **Soft skills:** Feature ownership, stakeholder collaboration, mentoring, cross-team work with product, QA and UX, Agile delivery
+
+## Changes from master
+
+Only a short Indeed summary was available (.NET full stack, Azure, remote, fintech), so the changes are small.
+- Title line now names C#, Azure and Fintech, the three words the summary uses. I did not write "Senior": the master title is ".NET Full Stack Developer" and I kept it.
+- Summary rewritten to lead with fintech, C# .NET, Azure and end-to-end ownership. Dropped "strengths in system design and performance optimization" and "complex features" because the summary does not ask for them. Nothing added.
+- NAF bullets reordered so C# .NET Core, Azure and microservices come first; the wording is the same facts as master.
+- Skills reordered: C# and SQL first, Azure and microservices at the front of Tools / Cloud.
+- No tool, number or outcome was added. No Do not claim items used.
+
+## Confirm with me
+
+Add these only after you confirm them (all would help for a senior .NET role if true):
+- The .NET versions you used at NAF and TNW (My Stories lists .NET Framework, .NET 8, .NET 6 Razor, .NET 10): may I name them in the bullets?
+- Did you build or consume REST Web APIs in C# at NAF or TNW? The CV does not say "Web API" today.
+- Did you write unit tests (xUnit, NUnit or similar) or set up CI/CD pipelines in Azure DevOps? Not in my files, so not claimed.
+- Which Azure services did you use beyond "Azure Cloud Services" and Cosmos DB? Only named services you actually used.
+- Your notice period and expected pay, since the posting gives none.
