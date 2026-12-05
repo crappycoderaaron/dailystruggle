@@ -103,6 +103,27 @@ aliases: [Interview Prep Book, Start, Index, Contents]
 |---|---|
 | [[CSharp Live Coding Booklet]] | 55 coding problems with tested answers: strings, arrays, LINQ, OOP, Web API, SQL, MongoDB, spot the bug |
 
+### 10 Siveillance (Software Developer via Worc Consultancy, Chennai)
+| Note | In one line |
+|---|---|
+| [[Siveillance JD Analysis]] | What the posting asks for vs what you have; client not named |
+| [[Siveillance Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[Siveillance Gap-Closing Plan]] | Testing, Visual Studio, XML, dump analysis: what to learn and how to say it |
+
+### 11 MKS Professional Solutions (.NET Engineer, Chennai)
+| Note | In one line |
+|---|---|
+| [[MKS JD Analysis]] | What the Indeed summary asks for vs what you have; staffing firm, client not named |
+| [[MKS Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[MKS Gap-Closing Plan]] | Seniority and unknowns: what to ask and how to say it |
+
+### 12 Achutha Associates (Freelance .NET Developer, Remote)
+| Note | In one line |
+|---|---|
+| [[Achutha JD Analysis]] | What the Indeed summary asks for vs what you have; company not found online |
+| [[Achutha Interview Questions]] | Likely questions by topic, each ending with where you did it |
+| [[Achutha Gap-Closing Plan]] | Freelance and remote: what to ask and how to say it |
+
 ### 99 Reference
 | Note | In one line |
 |---|---|
